@@ -1,0 +1,359 @@
+/* ================================================================
+   styles-inicio.css — Estilos específicos de index.html
+   No modifica styles.css (compartido con servicios y contacto)
+   ================================================================ */
+
+/* ─── Hero ─── */
+
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 88px 40px 80px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-bg-orb--a {
+  top: -140px;
+  right: -100px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(62, 207, 142, 0.10) 0%, transparent 65%);
+}
+
+.hero-bg-orb--b {
+  bottom: -180px;
+  left: -120px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(20, 140, 70, 0.08) 0%, transparent 65%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+}
+
+.hero-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(62, 207, 142, 0.65);
+  margin-bottom: 28px;
+}
+
+.hero-name {
+  font-size: clamp(52px, 8vw, 88px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+  margin-bottom: 16px;
+}
+
+.hero-name span {
+  color: #3ecf8e;
+}
+
+.hero-title {
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(180, 240, 210, 0.45);
+  margin-bottom: 32px;
+}
+
+.hero-tagline {
+  font-size: 17px;
+  font-weight: 300;
+  color: rgba(210, 225, 255, 0.65);
+  line-height: 1.65;
+  max-width: 480px;
+  margin: 0 auto 48px;
+  letter-spacing: 0.01em;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ─── Botones ─── */
+
+.btn {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 32px;
+  border-radius: 8px;
+  transition: background 0.22s, color 0.22s, border-color 0.22s, box-shadow 0.22s;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #3ecf8e;
+  color: #080f0a;
+  border: 1px solid #3ecf8e;
+}
+
+.btn-primary:hover {
+  background: #56d99c;
+  border-color: #56d99c;
+  box-shadow: 0 0 28px rgba(62, 207, 142, 0.30);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: rgba(180, 240, 210, 0.75);
+  border: 1px solid rgba(62, 207, 142, 0.25);
+}
+
+.btn-ghost:hover {
+  border-color: rgba(62, 207, 142, 0.55);
+  color: rgba(210, 225, 255, 0.90);
+}
+
+/* ─── Sobre mí ─── */
+
+#sobre-mi {
+  padding: 100px 40px;
+  position: relative;
+}
+
+.sobre-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 80px;
+  align-items: center;
+}
+
+/* Etiqueta de sección */
+.section-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(62, 207, 142, 0.65);
+  margin-bottom: 16px;
+}
+
+.section-heading {
+  font-size: clamp(26px, 3.5vw, 36px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 28px;
+}
+
+.sobre-bio {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(180, 240, 210, 0.60);
+  line-height: 1.80;
+  margin-bottom: 20px;
+}
+
+.sobre-bio:last-of-type {
+  margin-bottom: 44px;
+}
+
+/* Stats */
+.stats-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 28px;
+}
+
+.stat:first-child {
+  padding-left: 0;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #3ecf8e;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: rgba(180, 240, 210, 0.45);
+}
+
+.stat-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(62, 207, 142, 0.15);
+  flex-shrink: 0;
+}
+
+/* Columna derecha: tarjeta */
+.sobre-card-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sobre-card-wrap .scene {
+  perspective: 1200px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.sobre-card-wrap .card {
+  width: 100%;
+  max-width: 380px;
+}
+
+/* ─── Enfoque (cita) ─── */
+
+#enfoque {
+  padding: 100px 40px 120px;
+  text-align: center;
+  position: relative;
+}
+
+#enfoque::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, rgba(62, 207, 142, 0.25));
+}
+
+.enfoque-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.enfoque-line {
+  width: 40px;
+  height: 2px;
+  background: #3ecf8e;
+  margin: 0 auto 40px;
+  opacity: 0.5;
+}
+
+.enfoque-cita {
+  font-size: clamp(20px, 3vw, 30px);
+  font-weight: 300;
+  color: rgba(210, 225, 255, 0.80);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  font-style: italic;
+  quotes: none;
+  margin-bottom: 32px;
+  position: relative;
+  padding: 0 20px;
+}
+
+.enfoque-cita::before {
+  content: '\201C';
+  position: absolute;
+  top: -20px;
+  left: 0;
+  font-size: 80px;
+  font-weight: 700;
+  font-style: normal;
+  color: rgba(62, 207, 142, 0.15);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.enfoque-autor {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: rgba(62, 207, 142, 0.45);
+}
+
+/* ─── Responsive ─── */
+
+@media (max-width: 900px) {
+  .sobre-inner {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .sobre-card-wrap {
+    order: -1;
+  }
+}
+
+@media (max-width: 600px) {
+  #hero {
+    padding: 96px 20px 64px;
+  }
+
+  #sobre-mi {
+    padding: 72px 20px;
+  }
+
+  #enfoque {
+    padding: 72px 20px 88px;
+  }
+
+  .hero-tagline {
+    font-size: 15px;
+  }
+
+  .stats-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .stat {
+    padding: 0;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
+  .enfoque-cita {
+    padding: 0 8px;
+  }
+
+  .enfoque-cita::before {
+    left: 8px;
+  }
+}

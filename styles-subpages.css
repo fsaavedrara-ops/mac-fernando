@@ -1,0 +1,341 @@
+/* ─── styles-subpages.css ─── */
+/* Estilos adicionales para servicios.html y contacto.html */
+
+/* ─── Service card: precio y duración ─── */
+
+.service-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 6px 14px;
+  background: rgba(62, 207, 142, 0.06);
+  border: 1px solid rgba(62, 207, 142, 0.15);
+  border-radius: 20px;
+}
+
+.service-meta span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #3ecf8e;
+}
+
+.service-meta .meta-sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(62, 207, 142, 0.35);
+  flex-shrink: 0;
+}
+
+/* ─── Sección: ¿Por qué el psicoanálisis? ─── */
+
+.why-section {
+  margin-top: 80px;
+  padding-top: 64px;
+  border-top: 1px solid rgba(62, 207, 142, 0.08);
+}
+
+.why-section .section-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(62, 207, 142, 0.5);
+  margin-bottom: 12px;
+}
+
+.why-section .section-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 48px;
+}
+
+.why-section .section-title span {
+  color: #3ecf8e;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.why-card {
+  background: linear-gradient(145deg, #0a1e10 0%, #081a0e 100%);
+  border: 1px solid rgba(62, 207, 142, 0.1);
+  border-radius: 14px;
+  padding: 32px 28px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.why-card:hover {
+  border-color: rgba(62, 207, 142, 0.28);
+  box-shadow: 0 0 32px rgba(20, 160, 80, 0.1);
+}
+
+.why-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(62, 207, 142, 0.08);
+  border: 1px solid rgba(62, 207, 142, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.why-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: #3ecf8e;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.why-card h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.why-card p {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(180, 240, 210, 0.5);
+  line-height: 1.7;
+}
+
+/* ─── CTA final ─── */
+
+.cta-section {
+  margin-top: 80px;
+  padding: 60px 40px;
+  background: linear-gradient(145deg, #0a1e10 0%, #081a0e 100%);
+  border: 1px solid rgba(62, 207, 142, 0.12);
+  border-radius: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(62, 207, 142, 0.07) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cta-section .cta-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(62, 207, 142, 0.5);
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.cta-section h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.cta-section h2 span {
+  color: #3ecf8e;
+}
+
+.cta-section .cta-sub {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(180, 240, 210, 0.5);
+  line-height: 1.7;
+  max-width: 380px;
+  margin: 0 auto 36px;
+  position: relative;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: #3ecf8e;
+  color: #080f0a;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover {
+  background: #4fdda0;
+  box-shadow: 0 0 32px rgba(62, 207, 142, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary svg {
+  width: 14px;
+  height: 14px;
+  stroke: #080f0a;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* ─── Contacto: layout de dos columnas ─── */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 32px;
+  align-items: start;
+  margin-top: 40px;
+}
+
+/* ─── Contacto: formulario ─── */
+
+.contact-form-card {
+  background: linear-gradient(145deg, #0a1e10 0%, #081a0e 100%);
+  border: 1px solid rgba(62, 207, 142, 0.1);
+  border-radius: 16px;
+  padding: 40px;
+}
+
+.contact-form-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  margin-bottom: 28px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(62, 207, 142, 0.6);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: rgba(62, 207, 142, 0.04);
+  border: 1px solid rgba(62, 207, 142, 0.14);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(210, 225, 255, 0.85);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  resize: none;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(180, 240, 210, 0.25);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: rgba(62, 207, 142, 0.4);
+  background: rgba(62, 207, 142, 0.07);
+}
+
+.form-group textarea {
+  height: 120px;
+  line-height: 1.6;
+}
+
+.form-submit {
+  margin-top: 8px;
+}
+
+.form-submit .btn-primary {
+  width: 100%;
+  justify-content: center;
+}
+
+.privacy-note {
+  margin-top: 16px;
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(180, 240, 210, 0.3);
+  line-height: 1.6;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* ─── Contacto: page-contacto ampliado ─── */
+
+.page-contacto {
+  max-width: 960px !important;
+}
+
+/* ─── Responsive: subpáginas ─── */
+
+@media (max-width: 720px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-section {
+    padding: 48px 24px;
+  }
+
+  .cta-section h2 {
+    font-size: 24px;
+  }
+
+  .contact-form-card {
+    padding: 28px 24px;
+  }
+
+  .contact-card {
+    padding: 28px 24px;
+  }
+}

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fernando Saavedra — Psicoanalista</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0a0f1e;
+      font-family: 'Montserrat', sans-serif;
+      padding: 24px;
+    }
+
+    .scene {
+      perspective: 1200px;
+    }
+
+    .card {
+      width: 380px;
+      min-height: 520px;
+      background: linear-gradient(145deg, #0d1b3e 0%, #0a1628 60%, #071020 100%);
+      border-radius: 20px;
+      padding: 48px 40px 40px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(99, 160, 255, 0.12),
+        0 24px 80px rgba(0, 0, 0, 0.6),
+        0 0 60px rgba(30, 90, 200, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.08s ease-out;
+      cursor: default;
+    }
+
+    /* Ruido de fondo sutil */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    /* Orbe de luz azul superior */
+    .orb-top {
+      position: absolute;
+      top: -80px;
+      right: -60px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(60, 120, 255, 0.18) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Orbe de luz inferior */
+    .orb-bottom {
+      position: absolute;
+      bottom: -100px;
+      left: -60px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(20, 80, 200, 0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Línea decorativa diagonal */
+    .line-accent {
+      position: absolute;
+      top: 0;
+      right: 80px;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(99, 160, 255, 0.15) 30%, rgba(99, 160, 255, 0.08) 70%, transparent);
+      pointer-events: none;
+    }
+
+    /* Puntos decorativos */
+    .dots {
+      position: absolute;
+      bottom: 44px;
+      right: 40px;
+      display: grid;
+      grid-template-columns: repeat(4, 6px);
+      grid-template-rows: repeat(4, 6px);
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .dot {
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: rgba(99, 160, 255, 0.25);
+    }
+
+    /* Contenido */
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #4a8fff;
+      border: 1px solid rgba(74, 143, 255, 0.3);
+      border-radius: 20px;
+      padding: 5px 12px;
+      margin-bottom: 36px;
+      background: rgba(74, 143, 255, 0.05);
+    }
+
+    .name {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .name span {
+      color: #4a8fff;
+    }
+
+    .title {
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(180, 200, 255, 0.55);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 44px;
+    }
+
+    /* Separador con ícono */
+    .sep {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .sep-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(74, 143, 255, 0.3), transparent);
+    }
+
+    .sep-icon {
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(74, 143, 255, 0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sep-icon svg {
+      width: 12px;
+      height: 12px;
+      fill: rgba(74, 143, 255, 0.6);
+    }
+
+    /* Contacto */
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(74, 143, 255, 0.08);
+      border: 1px solid rgba(74, 143, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .contact-item:hover .contact-icon {
+      background: rgba(74, 143, 255, 0.16);
+      border-color: rgba(74, 143, 255, 0.4);
+    }
+
+    .contact-icon svg {
+      width: 15px;
+      height: 15px;
+      stroke: #4a8fff;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .contact-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(74, 143, 255, 0.5);
+    }
+
+    .contact-text {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(210, 225, 255, 0.85);
+      text-decoration: none;
+      transition: color 0.2s;
+      letter-spacing: 0.01em;
+    }
+
+    .contact-text:hover {
+      color: #ffffff;
+    }
+
+    /* Footer */
+    .footer-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to right, transparent, #4a8fff, #7ab0ff, transparent);
+      border-radius: 0 0 20px 20px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="card" id="card">
+
+      <!-- Fondos decorativos -->
+      <div class="orb-top"></div>
+      <div class="orb-bottom"></div>
+      <div class="line-accent"></div>
+      <div class="dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+
+      <!-- Contenido -->
+      <div class="content">
+        <div class="tag">Psicoanálisis</div>
+
+        <h1 class="name">Fernando<br /><span>Saavedra</span></h1>
+        <p class="title">Psicoanalista</p>
+
+        <div class="sep">
+          <div class="sep-line"></div>
+          <div class="sep-icon">
+            <svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="3"/></svg>
+          </div>
+        </div>
+
+        <ul class="contact-list">
+          <li class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label">Correo</span>
+              <a class="contact-text" href="mailto:fsaavedra.ra@gmail.com">fsaavedra.ra@gmail.com</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-bar"></div>
+    </div>
+  </div>
+
+  <script>
+    const card = document.getElementById('card');
+    const scene = card.parentElement;
+
+    scene.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) / (rect.width / 2);
+      const dy = (e.clientY - cy) / (rect.height / 2);
+      card.style.transform = `rotateY(${dx * 8}deg) rotateX(${-dy * 8}deg)`;
+    });
+
+    scene.addEventListener('mouseleave', () => {
+      card.style.transition = 'transform 0.5s ease';
+      card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      setTimeout(() => { card.style.transition = 'transform 0.08s ease-out'; }, 500);
+    });
+  </script>
+</body>
+</html>
